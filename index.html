@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Agendar horário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js"></script>
+</head>
+<body>
+<div class="app">
+
+<div class="loading" id="loading">Carregando…</div>
+
+<!-- Início -->
+<section class="screen" id="home">
+  <div class="scroll">
+    <div class="ph" id="cover" style="height:min(42vh,360px);border-width:0 0 1px">
+      <span id="coverPh" style="opacity:.35"></span>
+    </div>
+    <div style="padding:0 20px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+      <div class="ph" id="logo" style="width:104px;height:104px;margin-top:-52px;border-radius:52px;border:2px dashed #6A6A6A;background:#262626;box-shadow:0 0 0 6px var(--bg);font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--ink);border-style:solid;border-color:var(--line2)"></div>
+      <div>
+        <h1 style="font-size:28px" class="shopName"></h1>
+        <div class="mute" id="shopAddr" style="margin-top:6px"></div>
+      </div>
+      <div style="width:100%;display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <button class="btn" data-go="book">Agendar horário</button>
+        <button class="btn2" data-go="services">SERVIÇOS</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Serviços -->
+<section class="screen" id="services">
+  <div class="top"><div class="row">
+    <button class="back" data-go="home" aria-label="Voltar"></button>
+    <span class="brand" style="font-size:20px">Serviços e preços</span>
+  </div></div>
+  <div class="body" style="gap:10px">
+    <span class="mute">Toque em um serviço para agendar.</span>
+    <div id="svcList" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+  <div class="foot"><button class="btn" data-go="book">Agendar horário</button></div>
+</section>
+
+<!-- Agendamento -->
+<section class="screen" id="book">
+  <div class="top">
+    <div class="row">
+      <button class="back" id="backBtn" aria-label="Voltar"></button>
+      <div style="flex:1"><div class="brand shopName" style="font-size:20px"></div><div class="mute" id="stepLabel" style="font-size:13px"></div></div>
+    </div>
+    <div class="bars" id="bars"><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="body" id="s0">
+    <h2 style="font-size:28px">O que vamos fazer hoje?</h2>
+    <div id="svcPick" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+
+  <div class="body" id="s1" hidden>
+    <h2 style="font-size:28px">Escolha o dia e o horário</h2>
+    <div class="mute">Serviço: <b style="color:var(--ink)" class="vSvc"></b> · <span class="vDur"></span> min</div>
+    <div class="days" id="days"></div>
+    <b style="font-size:14px">Horários livres · <span class="vDay"></span></b>
+    <div class="times" id="times"></div>
+    <div class="sum mute" id="noTimes" hidden style="text-align:center"></div>
+  </div>
+
+  <form class="body" id="s2" hidden novalidate>
+    <h2 style="font-size:28px">Quase lá! Só seu nome e WhatsApp</h2>
+    <div class="sum"><b class="vSvc"></b><span class="mute"><span class="vDay"></span> às <span class="vTime"></span> · <span class="vDur"></span> min</span></div>
+    <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80" placeholder="Como o barbeiro te chama"></div>
+    <div class="field"><label for="whats">WhatsApp</label><input id="whats" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678">
+      <span class="mute" style="font-size:13px">Sem cadastro, sem senha. Usamos seu número só para falar sobre este horário.</span></div>
+    <div class="msg" id="bookErr" hidden></div>
+  </form>
+
+  <div class="body" id="s3" hidden style="align-items:center;text-align:center;padding-top:40px">
+    <div style="width:72px;height:72px;border-radius:36px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:var(--on-accent)" id="okIcon"></div>
+    <h2 style="font-size:30px">Horário marcado, <span id="vFirst"></span>!</h2>
+    <div class="sum" style="width:100%">
+      <div class="kv"><span>Serviço</span><span class="vSvc"></span></div>
+      <div class="kv"><span>Quando</span><span><span class="vDay"></span>, <span class="vTime"></span></span></div>
+      <div class="kv" id="kvAddr"><span>Onde</span><span id="vAddr"></span></div>
+      <div class="kv" id="kvPrice"><span>Valor</span><span id="vPrice"></span></div>
+    </div>
+    <span class="mute">Toque abaixo para avisar o barbeiro no WhatsApp. Precisa remarcar ou cancelar? É só falar com ele por lá.</span>
+  </div>
+
+  <div class="foot">
+    <button class="btn" id="cta"></button>
+    <a class="btn" id="waBtn" hidden target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a>
+    <a class="btn2" id="calBtn" hidden target="_blank" rel="noopener">Adicionar ao calendário</a>
+    <button class="btn2" id="again" hidden>Fazer outro agendamento</button>
+  </div>
+</section>
+
+<section class="screen" id="err"><div class="loading" id="errMsg"></div></section>
+</div>
+<script type="module" src="/cliente.js"></script>
+</body>
+</html>

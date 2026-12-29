@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="robots" content="noindex">
+<title>Área do barbeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="loading" id="loading">Carregando…</div>
+
+  <!-- Login -->
+  <section class="screen" id="login">
+    <form class="body" id="loginForm" style="justify-content:center;gap:24px;padding:32px 24px" novalidate>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <h1 style="font-size:28px">Área do barbeiro</h1>
+        <span class="mute">Entre para ver sua agenda e editar serviços e horários.</span>
+      </div>
+      <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+      <div class="field"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+      <div class="msg" id="loginErr" hidden></div>
+      <button class="btn" type="submit" id="loginBtn">Entrar</button>
+      <span class="mute" style="text-align:center;font-size:13px">Os clientes não têm acesso a esta área.</span>
+    </form>
+  </section>
+
+  <!-- Área logada -->
+  <section class="screen" id="main">
+    <div class="top" style="gap:12px">
+      <div class="row">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+          <h1 style="font-size:26px" id="tabTitle">Agenda</h1>
+          <span class="mute" style="font-size:13px" id="shopName"></span>
+        </div>
+      </div>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="msg ok" id="toast" role="status" hidden style="margin:12px 20px 0"></div>
+    <div class="body" id="content" style="gap:14px"></div>
+    <div class="foot" id="agendaFoot" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:12px;padding-bottom:12px">
+      <button class="btn" style="height:48px;font-size:15px" id="addBooking">+ Agendar</button>
+      <button class="btn2" style="height:48px" id="addBlock">Bloquear horário</button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="agenda" aria-current="page"><span class="ic" data-i="cal"></span>Agenda</button>
+      <button data-tab="servicos"><span class="ic" data-i="scissors"></span>Serviços</button>
+      <button data-tab="horarios"><span class="ic" data-i="clock"></span>Horários</button>
+      <button data-tab="ajustes"><span class="ic" data-i="gear"></span>Ajustes</button>
+    </nav>
+  </section>
+
+  <section class="screen" id="err"><div class="loading" id="errMsg"></div></section>
+</div>
+<div class="sheet" id="sheet" hidden><div id="sheetBody" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>
