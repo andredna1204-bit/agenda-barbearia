@@ -35,6 +35,7 @@ Feito com HTML/JS simples (sem build), Supabase (banco e login) e Vercel (hosped
 | `shared.js`, `style.css` | Funções e visual compartilhados |
 | `config.js` | Endereço e chave pública do Supabase |
 | `supabase/setup.sql` | Tabelas, regras de acesso e funções de agendamento |
+| `supabase/permissoes.sql` | Só as permissões das tabelas (já incluídas no `setup.sql`) |
 | `supabase/minha-barbearia.sql` | Cria a primeira barbearia |
 | `vercel.json` | Rotas (`/admin` e `/link-da-barbearia`) |
 

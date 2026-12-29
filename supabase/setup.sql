@@ -183,3 +183,14 @@ end $$;
 
 grant execute on function public.free_slots(text, date, uuid) to anon, authenticated;
 grant execute on function public.book(text, uuid, date, text, text, text) to anon, authenticated;
+
+-- Permissões de acesso às tabelas (iguais às de permissoes.sql)
+grant usage on schema public to anon, authenticated;
+
+-- Cliente (sem login): só leitura do que é público
+grant select on public.shops, public.services, public.hours to anon;
+
+-- Barbeiro (com login): só mexe na própria barbearia, por causa das regras
+grant select, update on public.shops to authenticated;
+grant select, insert, update, delete
+  on public.services, public.hours, public.blocks, public.bookings to authenticated;
